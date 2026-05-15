@@ -112,6 +112,10 @@ By returning to a specific commit and inside that commit, if any changes are mad
 | `git checkout hash_ID` | Return to a specific commit |
 | `git reflog` | Show all of the changes made to the HEAD pointer, including commits, checkouts and merges. Useful for when you deleted the branch or commit, or when you want to find the commit hash of a previous state. Shows all movements made to the repo. |
 
+> Terminal output example of `git reflog` — each line shows a movement made to the HEAD, with its hash, action type and description:
+
+![git reflog terminal output](docs/git-reflog.png)
+
 ---
 
 ## Git Reset
@@ -158,9 +162,17 @@ By returning to a specific commit and inside that commit, if any changes are mad
 | `git stash push -m "message here"` | Save stash with a descriptive message |
 | `git stash pop stash@{n}` | Choose a specific stash from the list. The `{n}` number corresponds to the index shown in `git stash list`. |
 
+> Terminal output example of `git stash pop stash@{n}` — shows the stashed changes being restored to the working directory and the stash being dropped from the list:
+
+![git stash pop terminal output](docs/git-stash-pop.png)
+
 ---
 
 ## Git Merge
+
+> Visual representation of merging a branch — shows how commits from the feature branch are introduced into the master branch history:
+
+![git merge visual representation](docs/git-merge.png)
 
 > Example using branch `feature`
 
@@ -490,3 +502,21 @@ When folders `dist/` and `build/` from a project were accidentally committed —
 | `git filter-repo --path folderName1/ --path folderName2/ --invert-paths --force` | Remove `folderName1/` and `folderName2/` — `--invert-paths` inverts the logic, removing those folders from the Git history instead of keeping them |
 | `git remote add origin https://github.com/user/repo-name` | Since the entire Git history is removed including the origin (remote URL), it is necessary to add the remote repo URL again. **IMPORTANT on Windows:** use the HTTPS link, obtained from the green `<> Code` button > HTTPS |
 | `git push origin branchName --force` | Finally push to the remote repository |
+
+---
+
+## Visual Reference
+
+### Git Flow Diagram
+
+> Full visual representation of a Git workflow — from `git init`, through commits on the main branch, creating feature/bugfix branches, rebasing and merging back. Each Git operation is represented as a circle, connected by lines showing the sequence and relationship between commits and branches:
+
+![Git flow diagram — init, branches, rebase and merge](docs/image-merged.png)
+
+---
+
+### git log output
+
+> Terminal output of `git log` — shows each commit's hash, author, date and commit message, giving a full picture of the repository history:
+
+![git log terminal output](docs/git-log-image.png)
